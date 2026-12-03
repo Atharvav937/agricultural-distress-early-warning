@@ -1,4 +1,4 @@
-# CI/CD TEST: Automatic GitHub Actions execution
+# CI/CD TEST: DEMO Writing in Comments
 import os
 import warnings
 import numpy as np
