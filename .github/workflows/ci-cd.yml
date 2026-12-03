@@ -31,6 +31,8 @@ jobs:
       - name: Check Python syntax
         run: python -m py_compile agri_distress_pipeline.py
 
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
   deliver:
     name: Run pipeline and publish outputs
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')

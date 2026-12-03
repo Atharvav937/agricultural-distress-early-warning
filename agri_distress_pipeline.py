@@ -6,7 +6,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
+from risk_utils import risk_category
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer, KNNImputer
 from sklearn.preprocessing import StandardScaler
@@ -925,9 +925,6 @@ for stg in results:
 # ======================================================================
 section("STEP 9: RISK SUMMARIES AND VISUALISATION")
 
-
-def risk_category(p, thr):
-    return np.where(p >= thr, "High", np.where(p >= 0.5 * thr, "Medium", "Low"))
 
 
 pred_frames = []
