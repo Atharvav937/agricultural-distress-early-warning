@@ -1,5 +1,4 @@
-# Agricultural Distress Early Warning System
-# Automated CI/CD using GitHub Actions
+# CI/CD TEST: Automatic GitHub Actions execution
 import os
 import warnings
 import numpy as np
