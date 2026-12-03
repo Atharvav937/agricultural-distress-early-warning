@@ -1,0 +1,75 @@
+name: CI and pipeline delivery
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Python checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile agri_distress_pipeline.py
+
+  deliver:
+    name: Run pipeline and publish outputs
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check for source workbook
+        id: source
+        shell: bash
+        run: |
+          if [[ -f crop_data.xls ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Pipeline delivery skipped: crop_data.xls is not available in this checkout."
+          fi
+
+      - name: Run analytics pipeline
+        if: steps.source.outputs.available == 'true'
+        run: python agri_distress_pipeline.py
+
+      - name: Publish pipeline outputs
+        if: steps.source.outputs.available == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: crop-distress-outputs-${{ github.sha }}
+          path: outputs/
+          if-no-files-found: error
+          retention-days: 30

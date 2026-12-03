@@ -1,0 +1,48 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+
+# MLflow temporary files
+mlruns/
+
+# Local source data and generated pipeline outputs
+crop_data.xls
+outputs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
+
+
+# Old generated charts in project root
+/01_yield_trend_and_distress_rate (1).png
+/02_missingness (1).png
+/03_state_yield (1).png
+/04_precision_recall_curve (1).png
+/05_confusion_matrix.png
+/06_feature_importance.png
+/07_state_alert_rate.png
+/08_risk_counts.png
+
+# Old generated CSV files in project root
+/agri_predictions.csv
+/agri_district_risk.csv
+/agri_state_risk.csv
